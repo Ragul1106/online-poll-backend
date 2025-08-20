@@ -1,0 +1,17 @@
+services:
+- type: web
+name: flask-poll-api
+env: python
+region: oregon
+plan: free
+buildCommand: pip install -r requirements.txt && python db_init.py
+startCommand: gunicorn app:app --workers=2 --bind 0.0.0.0:$PORT
+envVars:
+- key: SECRET_KEY
+generateValue: true
+- key: FRONTEND_ORIGIN
+value: https://your-netlify-site.netlify.app
+- key: DATABASE_URL
+value: sqlite:///poll.db
+- key: SESSION_TYPE
+value: filesystem
